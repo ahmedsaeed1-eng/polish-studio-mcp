@@ -1,15 +1,22 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "polish-studio-mcp"
-version = "0.1.0"
+version = "0.1.1"
 description = "Local deterministic design-token audit and redesign MCP server"
 readme = "README.md"
 requires-python = ">=3.10"
-license = {text = "MIT"}
+license = "MIT"
+license-files = ["LICENSE"]
 dependencies = ["mcp>=1.29,<2", "pydantic>=2.7,<3"]
+
+keywords = ["design-system","accessibility","css","mcp"]
+
+[project.urls]
+Homepage = "https://github.com/ahmedsaeed1-eng/polish-studio-mcp"
+Issues = "https://github.com/ahmedsaeed1-eng/polish-studio-mcp/issues"
 
 [project.scripts]
 polish-studio = "polish_studio.server:main"
