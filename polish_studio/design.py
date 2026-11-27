@@ -80,6 +80,8 @@ def contrast(a: str, b: str) -> float:
 
 
 def audit(tokens: Tokens, brief: Brief) -> dict:
+    tokens = Tokens.model_validate(tokens.model_dump())
+    brief = Brief.model_validate(brief.model_dump())
     issues = []
     checks = {k: [] for k in WEIGHTS}
     def check(group, key, good, priority, detail, action):
@@ -104,7 +106,7 @@ def audit(tokens: Tokens, brief: Brief) -> dict:
     check("type","caption_min",f["caption"] >= 12,"medium",f"Caption {f['caption']}px",
           "Keep secondary text at 12px or above; check actual legibility.")
     check("type","role_order",all(a<b for a,b in zip([f[r] for r in ROLE_ORDER[:-1]], [f[r] for r in ROLE_ORDER[1:]])),
-          "medium",str(f),"Use a strictly ascending caption/body/h3/h2/h1 scale.")
+          "medium",str({role: f[role] for role in ROLE_ORDER}),"Use a strictly ascending caption/body/h3/h2/h1 scale.")
     check("type","headline_ratio",1.6 <= f["h1"]/f["body"] <= 4.5,"medium",
           f"H1/body={f['h1']/f['body']:.2f}","Use H1 about 1.6–4.5 times body, based on the page purpose.")
     check("type","line_height",1.4 <= tokens.line_height <= 1.8,"medium",
@@ -116,10 +118,10 @@ def audit(tokens: Tokens, brief: Brief) -> dict:
           "Adopt a 4px rhythm, with documented exceptions for hairlines.")
     check("spacing","scale_order", s==sorted(set(s)),"medium",f"Scale {s}",
           "Remove duplicate tokens and order the spacing scale.")
-    check("spacing","coverage",len(s)>=5 and min(s)<=4 and max(s)>=24,"medium",f"Scale {s}",
+    check("spacing","coverage",len({n for n in s if n > 0})>=5 and any(0<n<=4 for n in s) and max(s)>=24,"medium",f"Scale {s}",
           "Include at least five levels covering 4px to 24px or larger.")
     r=tokens.radius
-    check("shape","radius_rhythm",r==sorted(set(r)) and len(r)<=5,"low",f"Radii {r}",
+    check("shape","radius_rhythm",r==sorted(set(r)) and 2<=len(r)<=5,"low",f"Radii {r}",
           "Use a small, ascending family of 2–5 radius values.")
     check("shape","radius_range",max(r)<=32,"low",f"Maximum radius {max(r)}",
           "Keep ordinary surfaces below 32px radius; handle pills as explicit exceptions.")
@@ -139,7 +141,7 @@ def audit(tokens: Tokens, brief: Brief) -> dict:
     points = {k: round(WEIGHTS[k]*sum(v)/len(v),2) for k,v in checks.items()}
     order = {"high":0,"medium":1,"low":2}
     issues.sort(key=lambda i:(order[i["priority"]], list(WEIGHTS).index(i["group"]), i["id"]))
-    return {"rubric_points":points,"rubric_maximum":WEIGHTS,"score":round(sum(points.values()),2),
+    return {"rubric_points":points,"rubric_maximum":WEIGHTS.copy(),"score":round(sum(points.values()),2),
             "contrast_ratios":ratios,"actions":issues,
             "limits":"Token-only heuristic. Contrast targets are WCAG reference ratios; this cannot establish WCAG compliance, rendered layout, text wrapping or visual quality."}
 
@@ -152,6 +154,7 @@ PALETTES = {
 
 
 def propose(brief: Brief) -> Tokens:
+    brief = Brief.model_validate(brief.model_dump())
     accent, on_accent, dark_accent, dark_on = PALETTES[brief.mood]
     if brief.theme == "dark":
         bg, surface, text, muted, accent, on_accent = "#101828","#1d2939","#f9fafb","#cbd5e1",dark_accent,dark_on
@@ -170,6 +173,8 @@ def propose(brief: Brief) -> Tokens:
 
 
 def css(tokens: Tokens) -> str:
+    # Revalidate because nested mutable collections can change after construction.
+    tokens = Tokens.model_validate(tokens.model_dump())
     # Only strict-enum and numeric/hex values enter these declarations.
     families={"system":"system-ui, sans-serif","serif":"Georgia, serif","mono":"ui-monospace, monospace"}
     lines=[":root {"]
