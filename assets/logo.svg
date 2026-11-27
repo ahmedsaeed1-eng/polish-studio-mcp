@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 205" role="img" aria-label="Polish Studio MCP">
+ <rect x="1" y="1" width="758" height="203" rx="30" fill="#101828" stroke="#344054"/>
+ <g transform="translate(50 40)">
+  <rect width="124" height="124" rx="30" fill="#263a76"/>
+  <path d="M22 90V34H77V55H43V90Z" fill="#c9d5ff"/>
+  <circle cx="83" cy="82" r="22" fill="#f7ac7d"/>
+  <path d="M83 69v26m-13-13h26" stroke="#263a76" stroke-width="4" stroke-linecap="round"/>
+ </g>
+ <g fill="#f9fafb" font-family="system-ui,sans-serif">
+  <text x="207" y="98" font-size="48" font-weight="700">Polish Studio</text>
+  <text x="210" y="139" font-size="22" letter-spacing="2" fill="#c9d5ff">MCP · DESIGN SYSTEM TOOLKIT</text>
+ </g>
+</svg>
