@@ -1,14 +1,35 @@
-<div align="center">
-  <img src="assets/logo.svg" width="680" alt="Polish Studio MCP" />
-  <h3>Make design decisions reproducible.</h3>
-  <p>Audit visual design tokens. Generate a coherent design system. Integrate intentional UI polish.</p>
-  <img alt="Python 3.10+" src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white">
-  <img alt="Transport stdio" src="https://img.shields.io/badge/MCP-stdio-6554C0">
-  <img alt="Version 0.1.0" src="https://img.shields.io/badge/version-0.1.0-2563eb">
-  <img alt="License MIT" src="https://img.shields.io/badge/license-MIT-2ea44f">
-</div>
+# Polish Studio MCP
 
-## Why Polish Studio?
+![Polish Studio — visual systems workshop](assets/logo.svg)
+
+A local design-token workshop for web developers using coding agents.
+
+**Audit the system → propose a direction → adapt the CSS → verify the rendered interface.**
+
+---
+
+## Studio notes / Case 001
+
+**Dashboard redesign, illustrative example**
+
+![A token-based dashboard mockup showing a before and proposed visual direction](assets/case-study.svg)
+
+The illustration is an original conceptual mockup, not a screenshot or an automatically rendered transformation. The following measurements are reproduced by the included [demo](examples/demo.py) using the actual scoring algorithm.
+
+| Design decision | Before | Proposed |
+|---|---:|---:|
+| Body type | 13px | 16px |
+| Primary heading | 18px | 32px |
+| Spacing examples | 5, 10, 15px | 4, 8, 12, 16, 24…64px |
+| Routine motion | 600ms | 180ms |
+| Reduced-motion support | no | yes |
+| Limited token rubric | 56.67 / 100 | 100 / 100 |
+
+The proposal prioritizes the text contrast and reduced-motion failures, followed by typography and spacing. A coding agent can adapt these values to an existing project without changing business logic. The rubric is a limited token checklist, not a universal design quality or accessibility score.
+
+`v0.1.0` / Python 3.10+ / MCP over stdio / [MIT](LICENSE)
+
+## The toolkit
 
 A polished interface comes from consistent visual decisions, not arbitrary decoration. Polish Studio is a local Model Context Protocol server that evaluates explicitly provided design tokens and produces actionable design improvements for existing web applications.
 
@@ -21,7 +42,7 @@ A polished interface comes from consistent visual decisions, not arbitrary decor
 
 No API key, browser, remote site inspection or runtime network access is required. The server only handles explicitly passed structured information. It does not edit projects, execute commands, read arbitrary files or access websites.
 
-## Quick start
+## Install the workshop
 
 Clone this repository and install from its directory into a virtual environment:
 
@@ -60,7 +81,7 @@ claude mcp list
 
 Use the same Windows interpreter substitution. Reopen the agent session if necessary, then check MCP tool discovery. See [Codex MCP docs](https://developers.openai.com/codex/mcp) and [Claude Code MCP docs](https://code.claude.com/docs/en/mcp). Configuration examples follow the documented syntax; actual Codex/Claude host sessions have not been independently tested. An official SDK client integration test verifies the stdio protocol.
 
-## Example workflow
+## Working with a coding agent
 
 Tell your coding agent:
 
@@ -103,7 +124,7 @@ Example audit input:
 
 Colors must be six-digit hex values. Sizes, columns and scales are bounded numbers; fonts are predefined family roles. Raw CSS is not accepted.
 
-## Rubric
+## Reading the measurements
 
 | Category | Maximum points |
 |---|---:|
@@ -118,7 +139,7 @@ Category points equal its weight multiplied by the fraction of checks passed. Ac
 
 **100 rubric points means the supplied values satisfy this limited checklist.** It does not mean a site is fully professional, accessible or certified. Rendered contrast over imagery, target sizes, keyboard order, semantic markup, actual font rendering, actual component state colors, browser zoom, responsive wrapping and actual reduced-motion behavior require separate review.
 
-## Development
+## Reproduce and test
 
 ```sh
 python -m unittest discover -s tests -v
