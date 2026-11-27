@@ -48,3 +48,21 @@ class DesignTests(unittest.TestCase):
         self.assertIn("@media (max-width: 640px)",style)
         self.assertIn(":focus-visible",style)
         self.assertNotIn("url(",style)
+
+    def test_scale_coverage_and_report_isolation(self):
+        brief = Brief()
+        tokens = propose(brief)
+        tokens.spacing = [0, 8, 8, 8, 24]
+        tokens.radius = [8]
+        report = audit(tokens, brief)
+        self.assertTrue({"coverage", "radius_rhythm"} <= {i["id"] for i in report["actions"]})
+        report["rubric_maximum"]["contrast"] = -1
+        self.assertEqual(audit(propose(brief), brief)["score"], 100)
+
+    def test_revalidate_mutated_collections(self):
+        tokens = propose(Brief())
+        tokens.spacing.append(float("nan"))
+        with self.assertRaises(ValidationError):
+            css(tokens)
+        with self.assertRaises(ValidationError):
+            audit(tokens, Brief())
