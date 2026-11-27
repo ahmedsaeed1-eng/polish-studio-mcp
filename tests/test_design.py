@@ -1,0 +1,50 @@
+import unittest
+from pydantic import ValidationError
+from polish_studio.design import Brief, Tokens, audit, contrast, propose, css
+
+
+class DesignTests(unittest.TestCase):
+    def test_reference_contrast(self):
+        self.assertAlmostEqual(contrast("#000000", "#ffffff"), 21)
+        self.assertAlmostEqual(contrast("#777777", "#ffffff"), 4.478, places=3)
+        self.assertEqual(contrast("#112233", "#112233"), 1)
+
+    def test_all_preset_combinations(self):
+        for kind in ("dashboard", "landing", "ecommerce"):
+            for density in ("compact", "balanced", "airy"):
+                for mood in ("calm", "warm", "bold"):
+                    for theme in ("light", "dark"):
+                        brief = Brief(kind=kind,density=density,mood=mood,theme=theme)
+                        token = propose(brief)
+                        report = audit(token, brief)
+                        self.assertEqual(report["score"], 100, (brief,report))
+                        self.assertEqual(report["actions"], [])
+                        self.assertEqual(report,audit(token,brief))
+
+    def test_prioritized_evidence(self):
+        brief=Brief()
+        data=propose(brief).model_dump()
+        data.update(text="#eeeeee", spacing=[3,7,7], reduced_motion=False,motion_ms=900,mobile_columns=4)
+        report=audit(Tokens(**data),brief)
+        ids={x["id"] for x in report["actions"]}
+        self.assertTrue({"text_on_background","rhythm","scale_order","reduced_motion","duration","mobile_columns"}<=ids)
+        self.assertLess(report["score"],100)
+        self.assertEqual(report["actions"][0]["priority"],"high")
+
+    def test_reject_unsafe_css_and_nonfinite_numbers(self):
+        data=propose(Brief()).model_dump()
+        for invalid in ({"accent":"#333;url(https://example.org)"},{"heading_font":"url(x)"},
+                        {"spacing":[float("nan")]},{"fonts":{"body":16}},{"content_width":99999},
+                        {"notes":"unexpected"}):
+            with self.subTest(invalid=invalid):
+                with self.assertRaises(ValidationError):
+                    Tokens(**(data|invalid))
+
+    def test_css_responsive_and_motion(self):
+        style=css(propose(Brief(theme="dark")))
+        self.assertIn("--ps-background: #101828",style)
+        self.assertIn("--ps-type-body: 1rem",style)
+        self.assertIn("@media (prefers-reduced-motion: reduce)",style)
+        self.assertIn("@media (max-width: 640px)",style)
+        self.assertIn(":focus-visible",style)
+        self.assertNotIn("url(",style)
