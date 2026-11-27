@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 510" role="img" aria-labelledby="title desc">
+  <title id="title">Polish Studio sample visual design comparison</title>
+  <desc id="desc">An illustrative dashboard mockup, with demo rubric scores of 56.67 before and 100 after. These are token scores, not a rendered audit.</desc>
+  <rect width="1000" height="510" rx="16" fill="#EBE7DD"/>
+  <g font-family="system-ui,sans-serif">
+    <text x="32" y="36" font-size="12" letter-spacing="2" fill="#475569">STUDIO NOTES / 001 — ILLUSTRATIVE DASHBOARD</text>
+    <g transform="translate(28 65)">
+      <text x="0" y="0" font-size="17" font-weight="700" fill="#17212f">BEFORE</text>
+      <text x="0" y="30" font-size="15" fill="#475569">56.67 / 100 token rubric</text>
+      <rect y="50" width="454" height="300" rx="6" fill="#f6f8fb" stroke="#cbd5e1"/>
+      <rect x="12" y="63" width="430" height="42" fill="#ffffff"/>
+      <text x="20" y="89" font-size="18" fill="#8899aa">Overview</text>
+      <rect x="17" y="116" width="420" height="76" rx="2" fill="#fff"/>
+      <text x="26" y="134" font-size="10" fill="#8899aa">Monthly activity</text>
+      <text x="26" y="159" font-size="18" fill="#8899aa">12,580</text>
+      <text x="26" y="176" font-size="13" fill="#8899aa">Visits</text>
+      <rect x="17" y="202" width="420" height="142" fill="#fff"/>
+      <text x="26" y="223" font-size="16" fill="#8899aa">Recent activity</text>
+      <path d="M29 246h396M29 273h396M29 300h396M29 328h396" stroke="#e2e8f0"/>
+      <text x="26" y="261" font-size="13" fill="#8899aa">Page views</text>
+      <text x="26" y="288" font-size="13" fill="#8899aa">Conversion</text>
+      <text x="26" y="315" font-size="13" fill="#8899aa">Orders</text>
+      <text x="0" y="379" fill="#80351f" font-size="14">LOW CONTRAST · TIGHT SPACING</text>
+      <text x="0" y="402" fill="#475569" font-size="12">13px body · 18px H1 · 600ms motion</text>
+    </g>
+    <g transform="translate(518 65)">
+      <text x="0" y="0" font-size="17" font-weight="700" fill="#17212f">PROPOSED</text>
+      <text x="0" y="30" font-size="15" fill="#475569">100 / 100 limited token rubric</text>
+      <rect y="50" width="454" height="300" rx="6" fill="#f6f8fb" stroke="#cbd5e1"/>
+      <text x="20" y="93" font-size="32" font-weight="700" fill="#17212f">Overview</text>
+      <rect x="20" y="121" width="414" height="96" rx="12" fill="#dce3ee"/><rect x="20" y="118" width="414" height="96" rx="12" fill="#fff" stroke="#e2e8f0"/>
+      <text x="36" y="140" font-size="12" fill="#475569">MONTHLY ACTIVITY</text>
+      <text x="36" y="174" font-size="32" font-weight="700" fill="#17212f">12,580</text>
+      <text x="36" y="198" font-size="16" fill="#475569">Visits</text>
+      <rect x="301" y="153" width="115" height="40" rx="8" fill="#2649b5"/>
+      <text x="358" y="179" font-size="14" fill="#fff" font-weight="600" text-anchor="middle">View report</text>
+      <rect x="20" y="232" width="414" height="103" rx="12" fill="#dce3ee"/><rect x="20" y="229" width="414" height="103" rx="12" fill="#fff" stroke="#e2e8f0"/>
+      <text x="36" y="258" font-size="20" fill="#17212f" font-weight="700">Recent activity</text>
+      <path d="M36 273h382" stroke="#e2e8f0"/>
+      <text x="36" y="304" font-size="16" fill="#17212f">Page views</text>
+      <text x="418" y="304" font-size="16" fill="#2649b5" text-anchor="end">12,580</text>
+      <text x="0" y="379" fill="#245B42" font-size="14">STRONGER HIERARCHY · CALMER RHYTHM</text>
+      <text x="0" y="402" fill="#475569" font-size="12">16px body · 32px H1 · 180ms motion</text>
+    </g>
+  </g>
+</svg>
