@@ -29,6 +29,8 @@ The proposal prioritizes the text contrast and reduced-motion failures, followed
 
 `v0.1.0` / Python 3.10+ / MCP over stdio / [MIT](LICENSE)
 
+[![GitHub stars](https://img.shields.io/github/stars/ahmedsaeed1-eng/polish-studio-mcp?style=flat-square&color=D78B5C)](https://github.com/ahmedsaeed1-eng/polish-studio-mcp/stargazers) ![MCP stdio](https://img.shields.io/badge/transport-MCP%20stdio-252C38?style=flat-square) ![6 tests passed locally](https://img.shields.io/badge/local%20tests-6%20passed-245B42?style=flat-square)
+
 ## The toolkit
 
 A polished interface comes from consistent visual decisions, not arbitrary decoration. Polish Studio is a local Model Context Protocol server that evaluates explicitly provided design tokens and produces actionable design improvements for existing web applications.
