@@ -20,6 +20,7 @@ Issues = "https://github.com/ahmedsaeed1-eng/polish-studio-mcp/issues"
 
 [project.scripts]
 polish-studio = "polish_studio.server:main"
+polish-studio-mcp = "polish_studio.server:main"
 
 [tool.setuptools.packages.find]
 include = ["polish_studio*"]

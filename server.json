@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ahmedsaeed1-eng/polish-studio-mcp",
+  "title": "Polish Studio MCP",
+  "description": "Local deterministic design-token audits, proposals and CSS generation.",
+  "repository": {
+    "url": "https://github.com/ahmedsaeed1-eng/polish-studio-mcp",
+    "source": "github"
+  },
+  "version": "0.1.1",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "polish-studio-mcp",
+      "version": "0.1.1",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

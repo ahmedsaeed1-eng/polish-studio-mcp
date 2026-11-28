@@ -1,3 +1,5 @@
+<!-- mcp-name: io.github.ahmedsaeed1-eng/polish-studio-mcp -->
+
 # Polish Studio MCP
 
 ![Polish Studio — visual systems workshop](assets/logo.svg)
@@ -29,7 +31,7 @@ The proposal prioritizes the text contrast and reduced-motion failures, followed
 
 `v0.1.1` / Python 3.10+ / MCP over stdio / [MIT](LICENSE)
 
-[![GitHub stars](https://img.shields.io/github/stars/ahmedsaeed1-eng/polish-studio-mcp?style=flat-square&color=D78B5C)](https://github.com/ahmedsaeed1-eng/polish-studio-mcp/stargazers) ![MCP stdio](https://img.shields.io/badge/transport-MCP%20stdio-252C38?style=flat-square) ![8 tests passed locally](https://img.shields.io/badge/local%20tests-8%20passed-245B42?style=flat-square)
+[![GitHub stars](https://img.shields.io/github/stars/ahmedsaeed1-eng/polish-studio-mcp?style=flat-square&color=D78B5C)](https://github.com/ahmedsaeed1-eng/polish-studio-mcp/stargazers) ![MCP stdio](https://img.shields.io/badge/transport-MCP%20stdio-252C38?style=flat-square) ![8 tests passed locally](https://img.shields.io/badge/local%20tests-8%20passed-245B42?style=flat-square) [![CI](https://github.com/ahmedsaeed1-eng/polish-studio-mcp/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ahmedsaeed1-eng/polish-studio-mcp/actions/workflows/ci.yml) [![MIT](https://img.shields.io/badge/license-MIT-087f8c?style=flat-square)](LICENSE) ![Runtime offline](https://img.shields.io/badge/runtime-offline-648577?style=flat-square)
 
 ## The toolkit
 
@@ -55,7 +57,7 @@ python -m venv .venv
 python -m pip install .
 ```
 
-After installation, `python -m polish_studio` starts the stdio server. It waits for an MCP client; it does not expose an HTTP port. Use the absolute path to the environment's Python interpreter in your MCP client, so the client does not depend on shell activation.
+After installation, `polish-studio-mcp`, `polish-studio`, or `python -m polish_studio` starts the stdio server. It waits for an MCP client; it does not expose an HTTP port. Use the absolute path to the environment's Python interpreter in your MCP client, so the client does not depend on shell activation.
 
 ### Codex
 
