@@ -66,3 +66,10 @@ class DesignTests(unittest.TestCase):
             css(tokens)
         with self.assertRaises(ValidationError):
             audit(tokens, Brief())
+
+    def test_css_exposes_audited_roles_as_opt_in_classes(self):
+        style = css(propose(Brief()))
+        self.assertIn(".ps-text { color: var(--ps-text); background-color: var(--ps-background); }", style)
+        self.assertIn(".ps-muted { color: var(--ps-muted); }", style)
+        for role in ("caption", "body", "h3", "h2", "h1"):
+            self.assertIn(f".ps-type-{role} {{ font-size: var(--ps-type-{role}); }}", style)
