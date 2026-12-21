@@ -155,3 +155,5 @@ Tests include reference contrast ratios, every preset combination, priority orde
 ## License
 
 MIT. See [LICENSE](LICENSE) and [third-party acknowledgments](THIRD_PARTY.md).
+
+Use `.ps-text` to apply the audited default foreground/background pair and `.ps-muted` for secondary text on that background or on `.ps-surface`. Classes `.ps-type-caption`, `.ps-type-body`, and `.ps-type-h1` through `.ps-type-h3` apply the size tokens without changing semantic HTML.
